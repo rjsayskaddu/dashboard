@@ -1,87 +1,58 @@
-# Active Context: Next.js Starter Template
+# Active Context: Trading Dashboard
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ Full-stack trading dashboard operational
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+A low-latency trading dashboard with Python FastAPI backend and React frontend featuring real-time market data, technical indicators, and OI analysis.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Python FastAPI backend with Fyers API v3 OAuth
+- [x] WebSocket connections (data_ws, order_ws) with Redis pub/sub
+- [x] OHLCV resampling (1m → 3m, 14m, 23m, 75m anchored to 09:15)
+- [x] EMA computation (12, 23, 41, 68) and RSI divergence detection
+- [x] 3-candle rejection engine with OI level integration
+- [x] TradingView Lightweight Charts with 5m candlesticks
+- [x] PDH/PDC/PDL horizontal price lines
+- [x] OI Profile horizontal bar chart
+- [x] Confirmation Matrix (6 timeframes, color-coded EMAs)
+- [x] Auditory alerts and popup notifications
 
-## Current Structure
+## Architecture
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+```
+backend/                    # FastAPI server
+├── app/
+│   ├── auth/             # Fyers OAuth + token management
+│   ├── ws/               # data_ws, order_ws, client_ws
+│   ├── services/         # resampler, indicators, rejection, scheduler
+│   ├── models/           # Pydantic data models
+│   └── routes/           # REST + WebSocket endpoints
+└── requirements.txt
 
-## Current Focus
-
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
+src/                       # Next.js 16 frontend
+├── components/
+│   ├── chart/            # CandlestickChart (Lightweight Charts)
+│   ├── matrix/           # ConfirmationMatrix
+│   ├── oi/               # OIProfileChart
+│   └── alerts/           # AlertPanel
+├── hooks/                # useOIProfile, useAlerts
+├── lib/                  # Zustand store
+└── types/                # TypeScript definitions
 ```
 
-### To add components:
+## Key Technologies
 
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+| Layer | Technology |
+|-------|------------|
+| Backend | FastAPI, Redis, Fyers API v3, SciPy |
+| Frontend | Next.js 16, React 19, Lightweight Charts 5, Zustand |
+| Indicators | EMA (12/23/41/68), RSI, Divergence detection |
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
 | Initial | Template created with base setup |
+| Now | Full trading dashboard implemented |
